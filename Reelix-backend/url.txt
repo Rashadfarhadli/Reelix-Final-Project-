@@ -10,3 +10,10 @@
  POST : http://localhost:5000/api/sliders
  GET : http://localhost:5000/api/sliders
  DELETE : http://localhost:5000/api/sliders/<id>
+
+
+ PARTNERS Endpoind 
+
+ POST : http://localhost:5000/api/partners
+ GET : http://localhost:5000/api/partners
+ DELETE http://localhost:5000/api/partners/<id>

@@ -30,10 +30,32 @@ exports.register = async (req, res) => {
     const verifyUrl = `http://localhost:5000/api/auth/verify/${verificationToken}`;
     const html = `
       <h3>Salam əziz tamaşaçı, ${name}!</h3>
-      <p>Səni görmək xoş oldu!</p>
-      <p>Hesabınızı təsdiqləmək üçün aşağıdakı linkə klikləyin:</p>
-      <a href="${verifyUrl}">${verifyUrl}</a>
-      <p>Əgər siz qeydiyyatdan keçməmisinizsə, bu emaili nəzərə almayın.</p>
+<p>Səni görmək xoş oldu!</p>
+<p>Hesabınızı təsdiqləmək üçün aşağıdakı linkə klikləyin:</p>
+<a href="${verifyUrl}" style="
+  display: inline-block;
+  background-color: #1A73E8; /* Mavi rəngi daha müasir bir tonla əvəz etdim */
+  color: white;
+  padding: 12px 25px; /* Daha böyük padding */
+  text-decoration: none;
+  border-radius: 8px; /* Daha çox yuvarlaq künclər */
+  font-weight: bold;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Daha geniş istifadə olunan şrift */
+  font-size: 16px; /* Şrift ölçüsü */
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Zərif kölgə */
+  -webkit-transition: all 0.3s ease; /* Keçid effekti */
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+">
+  Hesabımı Təsdiqlə
+</a>
+<p style="margin-top: 20px; color: #666666; font-size: 14px;">
+  Əgər siz qeydiyyatdan keçməmisinizsə, bu emaili nəzərə almayın.
+</p>
     `;
 
     await sendMail(gmail, "Hesabınızı təsdiqləyin", html);
