@@ -29,7 +29,8 @@ exports.register = async (req, res) => {
 
     const verifyUrl = `http://localhost:5000/api/auth/verify/${verificationToken}`;
     const html = `
-      <h3>Salam, ${name}!</h3>
+      <h3>Salam əziz tamaşaçı, ${name}!</h3>
+      <p>Səni görmək xoş oldu!</p>
       <p>Hesabınızı təsdiqləmək üçün aşağıdakı linkə klikləyin:</p>
       <a href="${verifyUrl}">${verifyUrl}</a>
       <p>Əgər siz qeydiyyatdan keçməmisinizsə, bu emaili nəzərə almayın.</p>

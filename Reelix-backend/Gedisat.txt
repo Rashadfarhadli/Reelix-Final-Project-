@@ -1,0 +1,33 @@
+
+                                     CLIEND PAGE 
+
+1-User,Register hissenin gmail verify ile tesdiq olunmasi. +
+2-Slider endpoindi +
+3-Partnyorlar endpoindi
+4-Workers endpoindi
+5-Movies endpoindi 
+6-Contact endpoindi
+7-Teklif olunanlar Page
+8-Admins
+  MOVIES DETAIL HISSEDE
+  9-Posterin hero sectionda canlanmasi,Sagda posterin uz qabigi,altinda Mellifin adi, hero sectionun tam qutaracaginda 100% width ile qirmizi
+  background ile tam merkezde ag yazi ile "TRAILERI IZLE " yazisi. uzerine click edende modalda trailerin acilmasi. sol terefde Filmin melumatlari 
+  (Filimin adi,janri, yas ustu olmagi,muellifi,dili,nece saat olmaqi,Descriptionu  ve bir oturacagin qiymeti yazilacaq)Asaqi scroll etdikde solda "Kesf et" yazisi 
+  olan 3d stullar arasi gezinti. birazda asagi dusdukde butov sectionu tutan stull reservasiyasinin UI'i. User nece dene stul secse avtomatik stul 
+  sayina gore qiymet artsin.  ve en sonda bilet al buttonu olsun. click etdikden sonra modalda card acilsin.Card melumatlarini yazib add edende
+  bilet alinsin ve bilet haqqinda melumat userin gmailine gedib dussun ve elave olaraq userin tarixce bolmesinede gedib dussun.
+  8-Movies hissede hero sectionda Slider olacaq, asagida dusdukde MOVIES yazilacaq, solda janra,muellife,qiymetine,yas araligina gore sort olacaq.
+  Sagda cardlar olacaq. Cardlarin uzerine gelmemisden qabag sadece cardda posterimage ve filmin adi gorsenecek. uzerine gelende altindan saat necede
+   baslayacaq o olacaq solda, sagdada biletin qiymeti olacaq.
+
+
+                                ADMIN DASHBOARD PAGE
+
+1- Home hissesi(userin saylari, en cox satilan film, ayliq gelirin hesablanmasi vs)
+2- Slider hissesi(Sliderin elave olunmasi ve silinmesi)
+3-Partnyorlar hissesi (Partnyorlarin sekilinin elave edilmesi silinmesi)
+4- Workers hissesi (Workerslerin sekillerinin elave olunmasi silinmesi, adlarinin ve haqqindaki melumatlarin elave olunmasi silinmesi deyisdirilmesi)
+5-Movies hissesi (filmlerin elave olunmasi, silinmesi,update olunmasi vs)
+6-Contact hissesi (userin yazdigi reyleri oxumag,gmailine mesajla cavab vermek,)
+7-Users hisse (Userin banlanmasi, userin saytdan atilmasi,)
+8-Admins hisse (Adminlerin elave olunmasi, adminlikden cixarilmasi)

@@ -1,5 +1,12 @@
+ REGISTER POST: http://localhost:5000/api/auth/register
+ 
  Users Endpoind
  GET: http://localhost:5000/api/auth/users
  GET ID : http://localhost:5000/api/auth/users/<userId>
  PUT UPDATE : http://localhost:5000/api/auth/users/<userId>
  DELETE : http://localhost:5000/api/auth/users/<userId>
+
+ SLIDER Endpoind
+ POST : http://localhost:5000/api/sliders
+ GET : http://localhost:5000/api/sliders
+ DELETE : http://localhost:5000/api/sliders/<id>
