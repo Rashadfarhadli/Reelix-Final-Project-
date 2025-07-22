@@ -1,0 +1,142 @@
+const User = require("../models/User");
+const bcrypt = require("bcrypt");
+const crypto = require("crypto");
+const jwt = require("jsonwebtoken");
+const sendMail = require("../utils/sendMail");
+
+
+exports.register = async (req, res) => {
+  try {
+    const { name, gmail, password, age } = req.body;
+    const profilImage = req.file ? req.file.path : null;
+
+    const existUser = await User.findOne({ gmail });
+    if (existUser) return res.status(400).json({ message: "User already exists" });
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const verificationToken = crypto.randomBytes(32).toString("hex");
+
+    const newUser = new User({
+      name,
+      gmail,
+      password: hashedPassword,
+      age,
+      profilImage,
+      verificationToken,
+    });
+
+    await newUser.save();
+
+    const verifyUrl = `http://localhost:5000/api/auth/verify/${verificationToken}`;
+    const html = `
+      <h3>Salam, ${name}!</h3>
+      <p>Hesabınızı təsdiqləmək üçün aşağıdakı linkə klikləyin:</p>
+      <a href="${verifyUrl}">${verifyUrl}</a>
+      <p>Əgər siz qeydiyyatdan keçməmisinizsə, bu emaili nəzərə almayın.</p>
+    `;
+
+    await sendMail(gmail, "Hesabınızı təsdiqləyin", html);
+
+    res.status(201).json({ message: "Qeydiyyat uğurludur. Email adresinizi təsdiqləyin." });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+
+exports.verifyUser = async (req, res) => {
+  try {
+    const token = req.params.token;
+    const user = await User.findOne({ verificationToken: token });
+
+    if (!user) return res.status(400).json({ message: "Invalid or expired token" });
+
+    user.isVerified = true;
+    user.verificationToken = null;
+    await user.save();
+
+    res.status(200).json({ message: "Email verified successfully. You can login now." });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+
+exports.login = async (req, res) => {
+  try {
+    const { gmail, password } = req.body;
+    const user = await User.findOne({ gmail });
+    if (!user) return res.status(404).json({ message: "User not found" });
+    if (!user.isVerified) return res.status(401).json({ message: "Please verify your email first" });
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) return res.status(400).json({ message: "Incorrect password" });
+
+    const token = jwt.sign({ id: user._id, gmail: user.gmail }, process.env.JWT_SECRET, {
+      expiresIn: process.env.JWT_EXPIRE || "1d",
+    });
+
+    res.status(200).json({
+      message: "Login successful",
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        gmail: user.gmail,
+        age: user.age,
+        profilImage: user.profilImage,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+
+exports.getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find().select("-password -verificationToken");
+    res.status(200).json(users);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+
+exports.getUserById = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id).select("-password -verificationToken");
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.status(200).json(user);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+
+exports.updateUser = async (req, res) => {
+  try {
+    const { name, age, profilImage } = req.body;
+    const updateData = { name, age };
+    if (req.file) updateData.profilImage = req.file.path;
+
+    const user = await User.findByIdAndUpdate(req.params.id, updateData, { new: true }).select("-password -verificationToken");
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    res.status(200).json({ message: "User updated", user });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+
+exports.deleteUser = async (req, res) => {
+  try {
+    const user = await User.findByIdAndDelete(req.params.id);
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    res.status(200).json({ message: "User deleted" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
