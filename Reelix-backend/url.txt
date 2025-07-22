@@ -17,3 +17,13 @@
  POST : http://localhost:5000/api/partners
  GET : http://localhost:5000/api/partners
  DELETE http://localhost:5000/api/partners/<id>
+
+
+
+ Workers endpoindi
+
+ POST : http://localhost:5000/api/workers
+ GET : http://localhost:5000/api/workers
+ GET ID :http://localhost:5000/api/workers/<id>
+ PUT : http://localhost:5000/api/workers/<id>
+ DELETE : http://localhost:5000/api/workers/<id>
