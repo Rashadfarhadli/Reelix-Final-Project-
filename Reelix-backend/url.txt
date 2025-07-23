@@ -27,3 +27,12 @@
  GET ID :http://localhost:5000/api/workers/<id>
  PUT : http://localhost:5000/api/workers/<id>
  DELETE : http://localhost:5000/api/workers/<id>
+
+
+ CONTACT Endpoindi 
+
+ POST : http://localhost:5000/api/contacts
+ GET : http://localhost:5000/api/contacts
+ GET ID : http://localhost:5000/api/contacts/<ID>
+ PUT : http://localhost:5000/api/contacts/<ID>
+ DELETE : http://localhost:5000/api/contacts/<ID>

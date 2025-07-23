@@ -4,9 +4,9 @@
 1-User,Register hissenin gmail verify ile tesdiq olunmasi. +
 2-Slider endpoindi +
 3-Partnyorlar endpoindi +
-4-Workers endpoindi 
+4-Workers endpoindi +
 5-Movies endpoindi 
-6-Contact endpoindi
+6-Contact endpoindi +
 7-Teklif olunanlar Page
 8-Admins
   MOVIES DETAIL HISSEDE
