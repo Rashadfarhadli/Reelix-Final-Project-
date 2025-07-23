@@ -89,11 +89,11 @@ exports.login = async (req, res) => {
   try {
     const { gmail, password } = req.body;
     const user = await User.findOne({ gmail });
-    if (!user) return res.status(404).json({ message: "User not found" });
+    if (!user) return res.status(404).json({ message: "istifadəçi Tapılmadı" });
     if (!user.isVerified) return res.status(401).json({ message: "Please verify your email first" });
 
     const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) return res.status(400).json({ message: "Incorrect password" });
+    if (!isMatch) return res.status(400).json({ message: "Şifrə yanlışdır" });
 
     const token = jwt.sign({ id: user._id, gmail: user.gmail }, process.env.JWT_SECRET, {
       expiresIn: process.env.JWT_EXPIRE || "1d",

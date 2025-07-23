@@ -1,21 +1,35 @@
+const cors = require("cors");
 const express = require("express");
+const cookieParser = require("cookie-parser");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
+const path = require("path");
+
 const authRoutes = require("./routes/authRoutes");
 const sliderRoutes = require("./routes/sliderRoutes");
 const partnerRoutes = require("./routes/partnerRoutes");
 const workersRoute = require("./routes/workersRoute");
 const contactRoute = require("./routes/contactRoute");
 
-
 dotenv.config();
 const app = express();
+
+const corsOptions = {
+  origin: 'http://localhost:5173',  
+  credentials: true,                 
+};
+
+app.use(cors(corsOptions));          
+
+app.use(cookieParser());
 app.use(express.json());
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.error("Mongo error", err));
 
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/sliders", sliderRoutes);
 app.use("/api/partners", partnerRoutes);
