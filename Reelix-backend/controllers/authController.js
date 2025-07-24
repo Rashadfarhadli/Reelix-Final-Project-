@@ -4,7 +4,6 @@ const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 const sendMail = require("../utils/sendMail");
 
-
 exports.register = async (req, res) => {
   try {
     const { name, gmail, password, age } = req.body;
@@ -45,7 +44,6 @@ exports.register = async (req, res) => {
   }
 };
 
-
 exports.verifyUser = async (req, res) => {
   try {
     const token = req.params.token;
@@ -58,12 +56,13 @@ exports.verifyUser = async (req, res) => {
     user.verificationToken = null;
     await user.save();
 
-    res.status(200).json({ message: "Email təsdiqləndi. İndi login ola bilərsiniz." });
+
+    res.redirect("http://localhost:5173/account-verified");
+
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
-
 
 exports.login = async (req, res) => {
   try {
@@ -83,7 +82,7 @@ exports.login = async (req, res) => {
     res
       .cookie("token", token, {
         httpOnly: true,
-        secure: false, 
+        secure: false,
         sameSite: "Lax",
         maxAge: 24 * 60 * 60 * 1000,
       })
@@ -97,7 +96,7 @@ exports.login = async (req, res) => {
           profilImage: user.profilImage,
         }),
         {
-          httpOnly: false, 
+          httpOnly: false,
           maxAge: 24 * 60 * 60 * 1000,
         }
       )
@@ -108,7 +107,6 @@ exports.login = async (req, res) => {
   }
 };
 
-
 exports.logout = async (req, res) => {
   res
     .clearCookie("token")
@@ -116,7 +114,6 @@ exports.logout = async (req, res) => {
     .status(200)
     .json({ message: "Çıxış uğurla tamamlandı" });
 };
-
 
 exports.getAllUsers = async (req, res) => {
   try {
@@ -126,7 +123,6 @@ exports.getAllUsers = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
-
 
 exports.getUserById = async (req, res) => {
   try {
@@ -139,7 +135,6 @@ exports.getUserById = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
-
 
 exports.updateUser = async (req, res) => {
   try {
@@ -158,7 +153,6 @@ exports.updateUser = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
-
 
 exports.deleteUser = async (req, res) => {
   try {
