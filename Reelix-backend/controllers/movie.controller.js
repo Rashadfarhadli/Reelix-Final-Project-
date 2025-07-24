@@ -111,7 +111,7 @@ exports.bookSeat = async (req, res) => {
 
     await movie.save();
 
-    // 🔽 Yeni hissə: User-i tap və reservation yarat
+  
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ message: "İstifadəçi tapılmadı" });
 
