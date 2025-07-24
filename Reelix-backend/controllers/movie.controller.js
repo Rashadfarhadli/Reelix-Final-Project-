@@ -1,5 +1,6 @@
 const Movie = require("../models/Movie");
-
+const Reservation = require("../models/Reservation");
+const User = require("../models/User");
 
 exports.createMovie = async (req, res) => {
   try {
@@ -51,7 +52,6 @@ exports.createMovie = async (req, res) => {
   }
 };
 
-
 exports.getAllMovies = async (req, res) => {
   try {
     const movies = await Movie.find().populate({
@@ -67,7 +67,6 @@ exports.getAllMovies = async (req, res) => {
     });
   }
 };
-
 
 exports.getMovieById = async (req, res) => {
   try {
@@ -86,7 +85,6 @@ exports.getMovieById = async (req, res) => {
     });
   }
 };
-
 
 exports.bookSeat = async (req, res) => {
   try {
@@ -113,8 +111,23 @@ exports.bookSeat = async (req, res) => {
 
     await movie.save();
 
+    // 🔽 Yeni hissə: User-i tap və reservation yarat
+    const user = await User.findById(userId);
+    if (!user) return res.status(404).json({ message: "İstifadəçi tapılmadı" });
+
+    const newReservation = new Reservation({
+      movieTitle: movie.title,
+      moviePrice: movie.price,
+      seatRow: row,
+      seatNumber,
+      userId: user._id,
+      userGmail: user.gmail,
+    });
+
+    await newReservation.save();
+
     res.status(200).json({
-      message: "Oturacaq uğurla seçildi",
+      message: "Oturacaq uğurla seçildi və rezervasiya yaradıldı",
       updatedSeat: {
         row,
         seatNumber,
