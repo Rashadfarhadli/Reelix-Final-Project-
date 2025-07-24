@@ -1,0 +1,130 @@
+const Movie = require("../models/Movie");
+
+
+exports.createMovie = async (req, res) => {
+  try {
+    const {
+      title,
+      year,
+      genre,
+      rating,
+      time,
+      price,
+      poster,
+      trailerUrl,
+      invest,
+      description,
+      director,
+    } = req.body;
+
+    const chairs = ["A", "B", "C"].map((name) => ({
+      name,
+      seats: Array.from({ length: 10 }, (_, i) => ({
+        seatNumber: i + 1,
+        isBooked: false,
+        bookedByUserId: null,
+      })),
+    }));
+
+    const movie = new Movie({
+      title,
+      year,
+      genre,
+      rating,
+      time,
+      price,
+      poster,
+      trailerUrl,
+      invest,
+      description,
+      director,
+      chairs,
+    });
+
+    const savedMovie = await movie.save();
+    res.status(201).json(savedMovie);
+  } catch (err) {
+    res.status(500).json({
+      message: "Film yaratmaqda xəta",
+      error: err.message,
+    });
+  }
+};
+
+
+exports.getAllMovies = async (req, res) => {
+  try {
+    const movies = await Movie.find().populate({
+      path: "chairs.seats.bookedByUserId",
+      select: "gmail",
+    });
+
+    res.json(movies);
+  } catch (err) {
+    res.status(500).json({
+      message: "Filmləri gətirməkdə xəta",
+      error: err.message,
+    });
+  }
+};
+
+
+exports.getMovieById = async (req, res) => {
+  try {
+    const movie = await Movie.findById(req.params.id).populate({
+      path: "chairs.seats.bookedByUserId",
+      select: "gmail",
+    });
+
+    if (!movie) return res.status(404).json({ message: "Film tapılmadı" });
+
+    res.json(movie);
+  } catch (err) {
+    res.status(500).json({
+      message: "Server xətası",
+      error: err.message,
+    });
+  }
+};
+
+
+exports.bookSeat = async (req, res) => {
+  try {
+    const { movieId } = req.params;
+    const { row, seatNumber, userId } = req.body;
+
+    const movie = await Movie.findById(movieId);
+    if (!movie)
+      return res.status(404).json({ message: "Film tapılmadı" });
+
+    const chair = movie.chairs.find((c) => c.name === row);
+    if (!chair)
+      return res.status(400).json({ message: "Yanlış stul adı" });
+
+    const seat = chair.seats.find((s) => s.seatNumber === seatNumber);
+    if (!seat)
+      return res.status(400).json({ message: "Yanlış oturacaq nömrəsi" });
+
+    if (seat.isBooked)
+      return res.status(400).json({ message: "Bu oturacaq artıq seçilib" });
+
+    seat.isBooked = true;
+    seat.bookedByUserId = userId;
+
+    await movie.save();
+
+    res.status(200).json({
+      message: "Oturacaq uğurla seçildi",
+      updatedSeat: {
+        row,
+        seatNumber,
+        userId,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({
+      message: "Oturacaq seçməkdə xəta",
+      error: err.message,
+    });
+  }
+};
