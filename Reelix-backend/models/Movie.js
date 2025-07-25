@@ -3,8 +3,13 @@ const mongoose = require("mongoose");
 const seatSchema = new mongoose.Schema({
   seatNumber: { type: Number, required: true },
   isBooked: { type: Boolean, default: false },
-  bookedByUserId: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+  bookedByUserId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    default: null,
+  },
 });
+
 
 const chairSchema = new mongoose.Schema({
   name: { type: String, required: true }, 

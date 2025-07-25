@@ -12,6 +12,7 @@ const workersRoute = require("./routes/workersRoute");
 const contactRoute = require("./routes/contactRoute");
 const movieRoutes = require("./routes/movie.routes");
 const reservationRoutes = require("./routes/reservation.routes");
+const movieController = require("./controllers/movie.controller");
 
 dotenv.config();
 const app = express();
@@ -39,6 +40,7 @@ app.use("/api/workers", workersRoute);
 app.use("/api/contacts", contactRoute);
 app.use("/api/movies", movieRoutes);
 app.use("/api/reservations", reservationRoutes);
+
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));

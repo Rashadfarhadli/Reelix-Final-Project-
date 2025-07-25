@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const Movie = require("../models/Movie");
 const Reservation = require("../models/Reservation");
 const User = require("../models/User");
@@ -91,27 +92,34 @@ exports.bookSeat = async (req, res) => {
     const { movieId } = req.params;
     const { row, seatNumber, userId } = req.body;
 
+    console.log("POSTMAN userId:", userId);
+    console.log("Valid format? =>", mongoose.Types.ObjectId.isValid(userId));
+
+   
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
+      return res.status(400).json({ message: "Yanlış userId formatı" });
+    }
+
     const movie = await Movie.findById(movieId);
-    if (!movie)
-      return res.status(404).json({ message: "Film tapılmadı" });
+    if (!movie) return res.status(404).json({ message: "Film tapılmadı" });
 
     const chair = movie.chairs.find((c) => c.name === row);
-    if (!chair)
-      return res.status(400).json({ message: "Yanlış stul adı" });
+    if (!chair) return res.status(400).json({ message: "Yanlış stul adı" });
 
     const seat = chair.seats.find((s) => s.seatNumber === seatNumber);
-    if (!seat)
-      return res.status(400).json({ message: "Yanlış oturacaq nömrəsi" });
+    if (!seat) return res.status(400).json({ message: "Yanlış oturacaq nömrəsi" });
 
-    if (seat.isBooked)
-      return res.status(400).json({ message: "Bu oturacaq artıq seçilib" });
+    if (seat.isBooked) return res.status(400).json({ message: "Bu oturacaq artıq seçilib" });
 
+   
     seat.isBooked = true;
-    seat.bookedByUserId = userId;
+    seat.bookedByUserId = new mongoose.Types.ObjectId(userId); 
+
+ 
+    movie.markModified("chairs");
 
     await movie.save();
 
-  
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ message: "İstifadəçi tapılmadı" });
 
@@ -131,10 +139,11 @@ exports.bookSeat = async (req, res) => {
       updatedSeat: {
         row,
         seatNumber,
-        userId,
+        userId: user._id,
       },
     });
   } catch (err) {
+    console.error("Rezervasiya xətası:", err.message);
     res.status(500).json({
       message: "Oturacaq seçməkdə xəta",
       error: err.message,
