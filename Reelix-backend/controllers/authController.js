@@ -56,9 +56,7 @@ exports.verifyUser = async (req, res) => {
     user.verificationToken = null;
     await user.save();
 
-
     res.redirect("http://localhost:5173/account-verified");
-
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -82,9 +80,10 @@ exports.login = async (req, res) => {
     res
       .cookie("token", token, {
         httpOnly: true,
-        secure: false,
+        secure: false, 
         sameSite: "Lax",
-        maxAge: 24 * 60 * 60 * 1000,
+        maxAge: 24 * 60 * 60 * 1000, 
+        path: "/",
       })
       .cookie(
         "user",
@@ -98,6 +97,7 @@ exports.login = async (req, res) => {
         {
           httpOnly: false,
           maxAge: 24 * 60 * 60 * 1000,
+          path: "/",
         }
       )
       .status(200)
@@ -109,8 +109,9 @@ exports.login = async (req, res) => {
 
 exports.logout = async (req, res) => {
   res
-    .clearCookie("token")
-    .clearCookie("user")
+    .clearCookie("token", { path: "/", httpOnly: true, sameSite: "Lax" })
+    .clearCookie("user", { path: "/" })
+    .clearCookie("movieFavorites", { path: "/" }) 
     .status(200)
     .json({ message: "Çıxış uğurla tamamlandı" });
 };
