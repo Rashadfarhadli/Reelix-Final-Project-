@@ -1,7 +1,8 @@
 const router = require("express").Router();
 const Reservation = require("../models/Reservation");
-const Movie = require("../models/Movie"); 
-const User = require("../models/User");   
+const Movie = require("../models/Movie");
+const User = require("../models/User");
+const { sendReservationEmail } = require("../controllers/emailService"); 
 
 
 router.get("/", async (req, res) => {
@@ -14,7 +15,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-
 router.post("/", async (req, res) => {
   console.log("Rezervasiya üçün gələn məlumatlar:", req.body);
   
@@ -25,19 +25,17 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ message: "Bütün məlumatları daxil edin" });
     }
 
-  
     const movie = await Movie.findById(movieId);
     if (!movie) {
       return res.status(404).json({ message: "Film tapılmadı" });
     }
-
 
     const user = await User.findById(userId);
     if (!user) {
       return res.status(404).json({ message: "İstifadəçi tapılmadı" });
     }
 
-
+  
     for (const seat of seats) {
       try {
         const newReservation = new Reservation({
@@ -50,6 +48,10 @@ router.post("/", async (req, res) => {
           seatNumber: seat.seatNumber,
         });
         await newReservation.save();
+        
+  
+        await sendReservationEmail(user.gmail, movie.title, seat.row, seat.seatNumber);
+
       } catch (saveError) {
         console.error(`Oturacaq (${seat.row}-${seat.seatNumber}) yaddaşa yazılanda xəta:`, saveError);
         return res.status(500).json({
