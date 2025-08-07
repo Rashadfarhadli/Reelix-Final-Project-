@@ -11,6 +11,7 @@ exports.createMovie = async (req, res) => {
       genre,
       rating,
       time,
+      publish,
       price,
       poster,
       trailerUrl,
@@ -34,6 +35,7 @@ exports.createMovie = async (req, res) => {
       genre,
       rating,
       time,
+      publish,
       price,
       poster,
       trailerUrl,
@@ -130,6 +132,7 @@ exports.bookSeat = async (req, res) => {
       seatNumber,
       userId: user._id,
       userGmail: user.gmail,
+      publish: movie.publish,
     });
 
     await newReservation.save();

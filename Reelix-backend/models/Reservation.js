@@ -7,6 +7,7 @@ const reservationSchema = new mongoose.Schema({
   seatNumber: { type: Number, required: true },
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   userGmail: { type: String, required: true },
+    publish: { type: String, required: true },
 }, { timestamps: true });
 
 module.exports = mongoose.model("Reservation", reservationSchema);

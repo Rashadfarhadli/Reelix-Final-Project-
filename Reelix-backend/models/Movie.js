@@ -22,6 +22,7 @@ const movieSchema = new mongoose.Schema({
   genre: String,
   rating: Number,
   time: String,
+  publish: String,
   price: Number,
   poster: String,
   trailerUrl: String,

@@ -35,7 +35,6 @@ router.post("/", async (req, res) => {
       return res.status(404).json({ message: "İstifadəçi tapılmadı" });
     }
 
-  
     for (const seat of seats) {
       try {
         const newReservation = new Reservation({
@@ -46,11 +45,18 @@ router.post("/", async (req, res) => {
           movieTitle: movie.title,
           seatRow: seat.row,
           seatNumber: seat.seatNumber,
+          publish: movie.publish,
         });
         await newReservation.save();
+
         
-  
-        await sendReservationEmail(user.gmail, movie.title, seat.row, seat.seatNumber);
+        await sendReservationEmail(
+          user.gmail,
+          movie.title,
+          seat.row,
+          seat.seatNumber,
+          movie.publish 
+        );
 
       } catch (saveError) {
         console.error(`Oturacaq (${seat.row}-${seat.seatNumber}) yaddaşa yazılanda xəta:`, saveError);
@@ -67,5 +73,6 @@ router.post("/", async (req, res) => {
     res.status(500).json({ message: "Rezervasiya zamanı daxili xəta", error: err.message });
   }
 });
+
 
 module.exports = router;
