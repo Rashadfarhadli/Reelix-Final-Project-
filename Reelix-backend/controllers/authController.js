@@ -116,6 +116,53 @@ exports.logout = async (req, res) => {
     .json({ message: "Çıxış uğurla tamamlandı" });
 };
 
+// Yeni əlavə edilmiş hissə
+exports.resetPassword = async (req, res) => {
+  const { gmail } = req.body;
+
+  if (!gmail) {
+    return res.status(400).json({ error: 'E-poçt ünvanı mütləqdir.' });
+  }
+
+  try {
+    // Verilənlər bazasında istifadəçini tapın
+    const user = await User.findOne({ gmail });
+
+    if (!user) {
+      return res.status(404).json({ error: 'Bu e-poçt ünvanına uyğun istifadəçi tapılmadı.' });
+    }
+
+    // Yeni təsadüfi şifrə yaradın
+    const newPassword = crypto.randomBytes(4).toString("hex"); // 8 simvolluq təsadüfi şifrə
+
+    // Yeni şifrəni hash edin
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    // Verilənlər bazasında istifadəçinin şifrəsini yeniləyin
+    user.password = hashedPassword;
+    await user.save();
+
+    // E-poçtun məzmununu yaradın
+    const html = `
+      <h2>Şifrənizin Yenilənməsi</h2>
+      <p>Hörmətli istifadəçi,</p>
+      <p>Şifrənizi sıfırlamağınız istənildi. Yeni şifrəniz aşağıdadır:</p>
+      <p><strong>Yeni Şifrə: ${newPassword}</strong></p>
+      <p>Təhlükəsizlik səbəbi ilə daxil olduqdan sonra şifrənizi dəyişməyiniz tövsiyə olunur.</p>
+      <p>Hörmətlə,<br/>Reelix Komandası</p>
+    `;
+
+    // Yeni şifrəni e-poçt vasitəsilə göndərin
+    await sendMail(gmail, "Reelix - Şifrənizin Yenilənməsi", html);
+
+    // Uğurlu cavabı göndərin
+    res.status(200).json({ message: 'Yeni şifrə e-poçt ünvanınıza göndərildi.' });
+  } catch (error) {
+    console.error('Şifrə sıfırlanarkən xəta baş verdi:', error);
+    res.status(500).json({ error: 'Şifrə sıfırlanarkən xəta baş verdi.' });
+  }
+};
+
 exports.getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password -verificationToken");
