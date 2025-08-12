@@ -49,7 +49,7 @@ app.use("/api/reservations", reservationRoutes);
 app.use("/api/payments", paymentRoutes);
 
 
-app.post('/api/auth/reset-password', authController.resetPassword);
+
 
 
 const PORT = process.env.PORT || 5000;
