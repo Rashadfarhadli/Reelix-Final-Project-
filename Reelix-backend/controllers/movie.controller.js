@@ -94,10 +94,6 @@ exports.bookSeat = async (req, res) => {
     const { movieId } = req.params;
     const { row, seatNumber, userId } = req.body;
 
-    console.log("POSTMAN userId:", userId);
-    console.log("Valid format? =>", mongoose.Types.ObjectId.isValid(userId));
-
-   
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       return res.status(400).json({ message: "Yanlış userId formatı" });
     }
@@ -113,11 +109,9 @@ exports.bookSeat = async (req, res) => {
 
     if (seat.isBooked) return res.status(400).json({ message: "Bu oturacaq artıq seçilib" });
 
-   
     seat.isBooked = true;
     seat.bookedByUserId = new mongoose.Types.ObjectId(userId); 
 
- 
     movie.markModified("chairs");
 
     await movie.save();
@@ -151,5 +145,24 @@ exports.bookSeat = async (req, res) => {
       message: "Oturacaq seçməkdə xəta",
       error: err.message,
     });
+  }
+};
+
+
+exports.updateMovie = async (req, res) => {
+  try {
+    const updatedMovie = await Movie.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+
+    if (!updatedMovie) {
+      return res.status(404).json({ message: "Movie tapılmadı" });
+    }
+
+    res.json(updatedMovie);
+  } catch (err) {
+    res.status(500).json({ message: "Film yenilənmədi", error: err.message });
   }
 };
