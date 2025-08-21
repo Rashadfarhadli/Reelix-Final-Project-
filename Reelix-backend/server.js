@@ -14,6 +14,7 @@ const contactRoute = require("./routes/contactRoute");
 const movieRoutes = require("./routes/movie.routes");
 const reservationRoutes = require("./routes/reservation.routes");
 const paymentRoutes = require("./routes/stripe.routes");
+const adminRoutes = require("./routes/admin");
 
 
 const authController = require('./controllers/authController');
@@ -47,6 +48,7 @@ app.use("/api/contacts", contactRoute);
 app.use("/api/movies", movieRoutes);
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/admin", adminRoutes);
 
 
 

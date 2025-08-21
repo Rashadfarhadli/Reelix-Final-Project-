@@ -36,3 +36,8 @@
  GET ID : http://localhost:5000/api/contacts/<ID>
  PUT : http://localhost:5000/api/contacts/<ID>
  DELETE : http://localhost:5000/api/contacts/<ID>
+
+
+ADMINS Endpoindi
+
+ GET: http://localhost:5000/api/admin
