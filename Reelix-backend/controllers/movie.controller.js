@@ -18,8 +18,14 @@ exports.createMovie = async (req, res) => {
       invest,
       description,
       director,
+      age,
     } = req.body;
 
+    if (!title) {
+      return res.status(400).json({ message: "Film adı mütləqdir" });
+    }
+
+   
     const chairs = ["A", "B", "C"].map((name) => ({
       name,
       seats: Array.from({ length: 10 }, (_, i) => ({
@@ -42,12 +48,14 @@ exports.createMovie = async (req, res) => {
       invest,
       description,
       director,
+      age,
       chairs,
     });
 
     const savedMovie = await movie.save();
     res.status(201).json(savedMovie);
   } catch (err) {
+    console.error("CreateMovie Error:", err);
     res.status(500).json({
       message: "Film yaratmaqda xəta",
       error: err.message,
@@ -61,7 +69,6 @@ exports.getAllMovies = async (req, res) => {
       path: "chairs.seats.bookedByUserId",
       select: "gmail",
     });
-
     res.json(movies);
   } catch (err) {
     res.status(500).json({
@@ -110,10 +117,9 @@ exports.bookSeat = async (req, res) => {
     if (seat.isBooked) return res.status(400).json({ message: "Bu oturacaq artıq seçilib" });
 
     seat.isBooked = true;
-    seat.bookedByUserId = new mongoose.Types.ObjectId(userId); 
+    seat.bookedByUserId = new mongoose.Types.ObjectId(userId);
 
     movie.markModified("chairs");
-
     await movie.save();
 
     const user = await User.findById(userId);
@@ -140,14 +146,13 @@ exports.bookSeat = async (req, res) => {
       },
     });
   } catch (err) {
-    console.error("Rezervasiya xətası:", err.message);
+    console.error("Rezervasiya xətası:", err);
     res.status(500).json({
       message: "Oturacaq seçməkdə xəta",
       error: err.message,
     });
   }
 };
-
 
 exports.updateMovie = async (req, res) => {
   try {
@@ -164,5 +169,17 @@ exports.updateMovie = async (req, res) => {
     res.json(updatedMovie);
   } catch (err) {
     res.status(500).json({ message: "Film yenilənmədi", error: err.message });
+  }
+};
+
+exports.deleteMovie = async (req, res) => {
+  try {
+    const deletedMovie = await Movie.findByIdAndDelete(req.params.id);
+    if (!deletedMovie) {
+      return res.status(404).json({ message: "Film tapılmadı" });
+    }
+    res.json({ message: "Film uğurla silindi ✅" });
+  } catch (err) {
+    res.status(500).json({ message: "Film silinmədi", error: err.message });
   }
 };

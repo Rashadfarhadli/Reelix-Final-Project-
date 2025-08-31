@@ -41,3 +41,5 @@
 ADMINS Endpoindi
 
  GET: http://localhost:5000/api/admin
+ DELETE: http://localhost:5000/api/admin/<ID>
+ POST : http://localhost:5000/api/admin/register

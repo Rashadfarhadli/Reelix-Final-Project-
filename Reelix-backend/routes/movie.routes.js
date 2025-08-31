@@ -16,4 +16,7 @@ router.post("/:movieId/book-seat", movieController.bookSeat);
 
 router.put("/:id", movieController.updateMovie); 
 
+router.delete("/:id", movieController.deleteMovie);
+
+
 module.exports = router;
